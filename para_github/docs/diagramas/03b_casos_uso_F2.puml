@@ -1,0 +1,28 @@
+@startuml 03b_casos_uso_F2
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam ArrowColor #6B7280
+skinparam usecase {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam rectangle {
+  BorderColor #CBD5E1
+}
+
+title F2 Administración de clientes
+actor Vendedor
+usecase "F2 Administración de clientes" as F2
+usecase "F2.1 Ingresar cliente" as F21
+usecase "F2.2 Modificar cliente" as F22
+usecase "F2.3 Consultar clientes" as F23
+usecase "F2.3.1 Consulta general" as F231
+usecase "F2.3.2 Consulta por parámetro" as F232
+Vendedor -right-> F2
+F2 ..> F21 : <<include>>
+F2 ..> F22 : <<include>>
+F2 ..> F23 : <<include>>
+F23 ..> F231 : <<include>>
+F232 .left.> F231 : <<include>>
+@enduml

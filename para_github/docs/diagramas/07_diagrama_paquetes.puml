@@ -1,0 +1,49 @@
+@startuml 07_diagrama_paquetes
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #6B7280
+skinparam class {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam package {
+  BorderColor #CBD5E1
+  BackgroundColor #FFFFFF
+}
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+title Diagrama de paquetes
+hide members
+package "app" as app {
+  class Main #F3F0EA
+}
+package "GUI (Interfaz de usuario)" as GUI {
+  class MenuPrincipal #F3F0EA
+  class VentanaVideojuego #F3F0EA
+  class VentanaCliente #F3F0EA
+  class VentanaVenta #F3F0EA
+  class EstilosUI #F3F0EA
+}
+package "DP (Dominio del problema)" as DP {
+  class TiendaDP
+  class VideojuegoDP
+  class ClienteDP
+  class VentaDP
+  class DetalleVentaDP
+  class ValidadorEcuador
+  class DatosDemoDP
+}
+package "MD (Manejo de datos)" as MD {
+  class VideojuegoMD #F3F0EA
+  class ClienteMD #F3F0EA
+  class VentaMD #F3F0EA
+  class ArchivoMD #F3F0EA
+}
+app .down.> GUI
+GUI .down.> DP
+DP .down.> MD
+@enduml

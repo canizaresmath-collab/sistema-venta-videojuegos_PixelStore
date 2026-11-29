@@ -1,0 +1,29 @@
+@startuml 05_F2_3_2_consulta_parametro_clientes
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F2.3.2 Consulta de clientes por parámetro
+actor Vendedor
+participant ":VentanaCliente" as VentanaCliente
+participant ":TiendaDP" as TiendaDP <<DP>>
+Vendedor -> VentanaCliente : Escribe cédula, nombre o correo
+Vendedor -> VentanaCliente : Pulsa Buscar
+VentanaCliente -> VentanaCliente : cargarTabla()
+VentanaCliente -> TiendaDP : buscarClientes(texto)
+TiendaDP --> VentanaCliente : clientes que coinciden
+VentanaCliente --> Vendedor : Muestra el resultado en la tabla
+@enduml

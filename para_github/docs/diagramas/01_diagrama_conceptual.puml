@@ -1,0 +1,58 @@
+@startuml 01_diagrama_conceptual
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #6B7280
+skinparam class {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam package {
+  BorderColor #CBD5E1
+  BackgroundColor #FFFFFF
+}
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+title Diagrama conceptual
+left to right direction
+hide methods
+class Cliente {
+  cedula
+  nombres
+  apellidos
+  telefono
+  correo
+  direccion
+}
+class Venta {
+  numeroFactura
+  fecha
+  metodoPago
+  estado
+  subtotal
+  iva
+  total
+}
+class DetalleVenta {
+  cantidad
+  precioUnitario
+  subtotalLinea
+}
+class Videojuego {
+  codigo
+  titulo
+  plataforma
+  genero
+  clasificacionEsrb
+  condicion
+  precioUnitario
+  stock
+  activo
+}
+Venta "0..*" --> "1" Cliente
+Venta "1" *--> "1..*" DetalleVenta
+DetalleVenta "0..*" --> "1" Videojuego
+@enduml

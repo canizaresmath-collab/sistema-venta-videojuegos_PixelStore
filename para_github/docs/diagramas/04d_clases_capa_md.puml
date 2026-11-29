@@ -1,0 +1,55 @@
+@startuml 04d_clases_capa_md
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #6B7280
+skinparam class {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam package {
+  BorderColor #CBD5E1
+  BackgroundColor #FFFFFF
+}
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+title Capa MD (Manejo de datos)
+skinparam class {
+  BackgroundColor #F3F0EA
+  BorderColor #A8A29E
+}
+class VideojuegoMD {
+  - archivo : Path
+  + VideojuegoMD(directorio)
+  + existe() : boolean
+  + consultar() : List<VideojuegoDP>
+  + grabar(videojuegos)
+}
+class ClienteMD {
+  - archivo : Path
+  + ClienteMD(directorio)
+  + existe() : boolean
+  + consultar() : List<ClienteDP>
+  + grabar(clientes)
+}
+class VentaMD {
+  - archivoVentas : Path
+  - archivoDetalles : Path
+  + VentaMD(directorio)
+  + consultar(clientes, videojuegos) : List<VentaDP>
+  + grabar(ventas)
+}
+class ArchivoMD {
+  + resolver() : Path
+  ~ leerLineas(archivo)
+  ~ escribirSeguro(destino, lineas)
+  ~ escapar(texto)
+  ~ desescapar(texto)
+}
+VideojuegoMD ..> ArchivoMD
+ClienteMD ..> ArchivoMD
+VentaMD ..> ArchivoMD
+@enduml

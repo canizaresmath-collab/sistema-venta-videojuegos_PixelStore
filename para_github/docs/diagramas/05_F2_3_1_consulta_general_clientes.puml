@@ -1,0 +1,32 @@
+@startuml 05_F2_3_1_consulta_general_clientes
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F2.3.1 Consulta general de clientes
+actor Vendedor
+participant ":MenuPrincipal" as MenuPrincipal
+participant ":VentanaCliente" as VentanaCliente
+participant ":TiendaDP" as TiendaDP <<DP>>
+participant ":ClienteMD" as ClienteMD
+note over TiendaDP, ClienteMD : Al abrir el sistema TiendaDP ya cargó\nla lista con ClienteMD.consultar()
+Vendedor -> MenuPrincipal : Selecciona Gestión de Clientes
+MenuPrincipal -> VentanaCliente : VentanaCliente()
+VentanaCliente -> VentanaCliente : cargarTabla()
+VentanaCliente -> TiendaDP : buscarClientes("")
+TiendaDP --> VentanaCliente : lista de clientes
+VentanaCliente --> Vendedor : Muestra todos los clientes
+@enduml

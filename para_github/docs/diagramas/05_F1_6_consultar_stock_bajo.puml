@@ -1,0 +1,29 @@
+@startuml 05_F1_6_consultar_stock_bajo
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F1.6 Consultar stock bajo
+actor Vendedor
+participant ":MenuPrincipal" as MenuPrincipal
+participant ":TiendaDP" as TiendaDP <<DP>>
+participant ":VideojuegoDP" as VideojuegoDP <<DP>>
+Vendedor -> MenuPrincipal : Pulsa Ver Alertas de Stock Bajo
+MenuPrincipal -> TiendaDP : listarVideojuegosStockBajo()
+TiendaDP -> VideojuegoDP : esStockBajo()
+TiendaDP --> MenuPrincipal : videojuegos con 3 unidades o menos
+MenuPrincipal --> Vendedor : Muestra la lista de alertas
+@enduml

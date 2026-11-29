@@ -1,0 +1,37 @@
+@startuml 05_F2_1_ingresar_cliente
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F2.1 Ingresar cliente
+actor Vendedor
+participant ":MenuPrincipal" as MenuPrincipal
+participant ":VentanaCliente" as VentanaCliente
+participant ":TiendaDP" as TiendaDP <<DP>>
+participant ":ValidadorEcuador" as ValidadorEcuador <<DP>>
+participant ":ClienteDP" as ClienteDP <<DP>>
+participant ":ClienteMD" as ClienteMD
+Vendedor -> MenuPrincipal : Selecciona Gestión de Clientes
+MenuPrincipal -> VentanaCliente : VentanaCliente()
+Vendedor -> VentanaCliente : Ingresa cédula, nombres, apellidos,\nteléfono, correo y dirección
+Vendedor -> VentanaCliente : Pulsa Guardar Nuevo
+VentanaCliente -> TiendaDP : registrarCliente(datos)
+TiendaDP -> ValidadorEcuador : validarCliente(cedula, telefono)
+TiendaDP -> TiendaDP : verifica que la cédula no exista
+TiendaDP -> ClienteDP : ClienteDP(datos)
+TiendaDP -> ClienteMD : grabar(clientes)
+VentanaCliente --> Vendedor : [ÉXITO] Cliente registrado
+@enduml

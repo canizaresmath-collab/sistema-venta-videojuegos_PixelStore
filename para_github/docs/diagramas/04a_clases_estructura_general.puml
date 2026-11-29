@@ -1,0 +1,45 @@
+@startuml 04a_clases_estructura_general
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #6B7280
+skinparam class {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam package {
+  BorderColor #CBD5E1
+  BackgroundColor #FFFFFF
+}
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+title Estructura general por capas
+left to right direction
+hide members
+package "GUI\nInterfaz de usuario" as GUI {
+  class MenuPrincipal #F3F0EA
+  class VentanaVideojuego #F3F0EA
+  class VentanaCliente #F3F0EA
+  class VentanaVenta #F3F0EA
+}
+package "DP\nDominio del problema" as DP {
+  class TiendaDP
+}
+package "MD\nManejo de datos" as MD {
+  class VideojuegoMD #F3F0EA
+  class ClienteMD #F3F0EA
+  class VentaMD #F3F0EA
+}
+MenuPrincipal --> VentanaVideojuego
+MenuPrincipal --> VentanaCliente
+MenuPrincipal --> VentanaVenta
+VentanaVideojuego --> TiendaDP
+VentanaCliente --> TiendaDP
+VentanaVenta --> TiendaDP
+TiendaDP --> VideojuegoMD
+TiendaDP --> ClienteMD
+TiendaDP --> VentaMD
+@enduml

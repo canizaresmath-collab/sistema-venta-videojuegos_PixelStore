@@ -1,0 +1,29 @@
+@startuml 05_F1_4_2_consulta_parametro_videojuegos
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F1.4.2 Consulta de videojuegos por parámetro
+actor Vendedor
+participant ":VentanaVideojuego" as VentanaVideojuego
+participant ":TiendaDP" as TiendaDP <<DP>>
+Vendedor -> VentanaVideojuego : Escribe código, título o género\ny elige la plataforma
+Vendedor -> VentanaVideojuego : Pulsa Buscar
+VentanaVideojuego -> VentanaVideojuego : cargarTabla()
+VentanaVideojuego -> TiendaDP : buscarVideojuegos(texto, plataforma, soloDisponibles)
+TiendaDP --> VentanaVideojuego : videojuegos que coinciden
+VentanaVideojuego --> Vendedor : Muestra el resultado en la tabla
+@enduml

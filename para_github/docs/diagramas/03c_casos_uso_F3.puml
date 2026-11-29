@@ -1,0 +1,30 @@
+@startuml 03c_casos_uso_F3
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam ArrowColor #6B7280
+skinparam usecase {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam rectangle {
+  BorderColor #CBD5E1
+}
+
+title F3 Administración de ventas
+actor Vendedor
+actor Cliente
+usecase "F3 Administración de ventas" as F3
+usecase "F3.1 Registrar venta" as F31
+usecase "F3.2 Anular venta" as F32
+usecase "F3.3 Consultar ventas" as F33
+usecase "F3.3.1 Consulta general" as F331
+usecase "F3.3.2 Ver comprobante" as F332
+Vendedor -right-> F3
+F3 ..> F31 : <<include>>
+F3 ..> F32 : <<include>>
+F3 ..> F33 : <<include>>
+F33 ..> F331 : <<include>>
+F332 .left.> F331 : <<extend>>
+F31 -- Cliente
+@enduml

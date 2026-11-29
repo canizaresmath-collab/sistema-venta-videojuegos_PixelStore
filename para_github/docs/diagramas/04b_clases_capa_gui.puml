@@ -1,0 +1,73 @@
+@startuml 04b_clases_capa_gui
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #6B7280
+skinparam class {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam package {
+  BorderColor #CBD5E1
+  BackgroundColor #FFFFFF
+}
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+title Capa GUI
+skinparam class {
+  BackgroundColor #F3F0EA
+  BorderColor #A8A29E
+}
+class MenuPrincipal {
+  - tiendaDP : TiendaDP
+  + MenuPrincipal(tiendaDP)
+  + actualizarIndicadores()
+  - mostrarAlertasStockBajo()
+}
+class VentanaVideojuego {
+  - tiendaDP : TiendaDP
+  - idSeleccionado : Integer
+  + VentanaVideojuego(tiendaDP, onDataChanged)
+  - cargarTabla()
+  - guardarNuevo()
+  - actualizarSeleccionado()
+  - reponerStock()
+  - alternarEstado()
+  - limpiarFormulario()
+}
+class VentanaCliente {
+  - tiendaDP : TiendaDP
+  - idSeleccionado : Integer
+  + VentanaCliente(tiendaDP, onDataChanged)
+  - cargarTabla()
+  - guardarNuevo()
+  - actualizarSeleccionado()
+  - limpiarFormulario()
+}
+class VentanaVenta {
+  - tiendaDP : TiendaDP
+  - carrito : List<DetalleVentaDP>
+  + VentanaVenta(tiendaDP, onDataChanged)
+  - agregarItemAlCarrito()
+  - quitarItemDelCarrito()
+  - confirmarVenta()
+  - cargarHistorial()
+  - verComprobanteSeleccionado()
+  - anularVentaSeleccionada()
+}
+class EstilosUI {
+  + mostrarExito(parent, mensaje)
+  + mostrarAdvertencia(parent, mensaje)
+  + mostrarError(parent, mensaje)
+  + confirmarAccion(parent, pregunta) : boolean
+}
+MenuPrincipal --> VentanaVideojuego
+MenuPrincipal --> VentanaCliente
+MenuPrincipal --> VentanaVenta
+VentanaVideojuego ..> EstilosUI
+VentanaCliente ..> EstilosUI
+VentanaVenta ..> EstilosUI
+@enduml

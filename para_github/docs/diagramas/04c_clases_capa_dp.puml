@@ -1,0 +1,102 @@
+@startuml 04c_clases_capa_dp
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam ArrowColor #6B7280
+skinparam class {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam package {
+  BorderColor #CBD5E1
+  BackgroundColor #FFFFFF
+}
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+
+title Capa DP (Dominio del problema)
+class TiendaDP {
+  - videojuegos : List<VideojuegoDP>
+  - clientes : List<ClienteDP>
+  - ventas : List<VentaDP>
+  + registrarVideojuego(...) : VideojuegoDP
+  + actualizarVideojuego(...)
+  + cambiarEstadoVideojuego(id, activo)
+  + reponerStockVideojuego(id, cantidad)
+  + buscarVideojuegos(texto, plataforma, soloDisponibles)
+  + listarVideojuegosStockBajo()
+  + registrarCliente(...) : ClienteDP
+  + actualizarCliente(...)
+  + buscarClientes(texto)
+  + registrarVenta(cliente, metodoPago, items) : VentaDP
+  + anularVenta(idVenta)
+  + listarVentas()
+  + buscarVentaPorId(idVenta) : VentaDP
+}
+class VideojuegoDP {
+  - idVideojuego : int
+  - codigo : String
+  - titulo : String
+  - plataforma : String
+  - genero : String
+  - clasificacionEsrb : String
+  - condicion : String
+  - precioUnitario : BigDecimal
+  - stock : int
+  - activo : boolean
+  + tieneStockDisponible(cantidad) : boolean
+  + descontarStock(cantidad)
+  + reponerStock(cantidad)
+  + esStockBajo() : boolean
+}
+class ClienteDP {
+  - idCliente : int
+  - cedula : String
+  - nombres : String
+  - apellidos : String
+  - telefono : String
+  - correo : String
+  - direccion : String
+  + getNombreCompleto() : String
+}
+class VentaDP {
+  - idVenta : int
+  - numeroFactura : String
+  - fechaVenta : LocalDateTime
+  - metodoPago : String
+  - estado : String
+  - subtotal : BigDecimal
+  - iva : BigDecimal
+  - total : BigDecimal
+  + agregarDetalle(detalle)
+  + calcularTotales()
+  + confirmar()
+  + anular()
+  + generarComprobanteTexto() : String
+}
+class DetalleVentaDP {
+  - idDetalle : int
+  - cantidad : int
+  - precioUnitario : BigDecimal
+  - subtotalLinea : BigDecimal
+  + recalcularSubtotal()
+}
+class ValidadorEcuador {
+  + esIdentificacionValida(id) : boolean
+  + esTelefonoValido(telefono) : boolean
+  + validarCliente(cedula, telefono) : String
+}
+class DatosDemoDP {
+  ~ grabar(videojuegoMD, clienteMD, ventaMD)
+}
+TiendaDP --> "0..*" VideojuegoDP
+TiendaDP --> "0..*" ClienteDP
+TiendaDP --> "0..*" VentaDP
+TiendaDP ..> ValidadorEcuador
+TiendaDP ..> DatosDemoDP
+VentaDP "0..*" --> "1" ClienteDP
+VentaDP "1" *--> "1..*" DetalleVentaDP
+DetalleVentaDP "0..*" --> "1" VideojuegoDP
+@enduml

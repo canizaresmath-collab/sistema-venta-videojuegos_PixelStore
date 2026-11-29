@@ -1,0 +1,32 @@
+@startuml 05_F1_4_1_consulta_general_videojuegos
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F1.4.1 Consulta general de videojuegos
+actor Vendedor
+participant ":MenuPrincipal" as MenuPrincipal
+participant ":VentanaVideojuego" as VentanaVideojuego
+participant ":TiendaDP" as TiendaDP <<DP>>
+participant ":VideojuegoMD" as VideojuegoMD
+note over TiendaDP, VideojuegoMD : Al abrir el sistema TiendaDP ya cargó\nla lista con VideojuegoMD.consultar()
+Vendedor -> MenuPrincipal : Selecciona Inventario de Videojuegos
+MenuPrincipal -> VentanaVideojuego : VentanaVideojuego()
+VentanaVideojuego -> VentanaVideojuego : cargarTabla()
+VentanaVideojuego -> TiendaDP : buscarVideojuegos("", "Todas", false)
+TiendaDP --> VentanaVideojuego : lista de videojuegos
+VentanaVideojuego --> Vendedor : Muestra todos los videojuegos
+@enduml

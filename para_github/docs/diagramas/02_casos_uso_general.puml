@@ -1,0 +1,25 @@
+@startuml 02_casos_uso_general
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam ArrowColor #6B7280
+skinparam usecase {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam rectangle {
+  BorderColor #CBD5E1
+}
+
+title Casos de uso - Nivel general
+left to right direction
+actor Vendedor
+rectangle "Sistema PixelStore" {
+  usecase "F1 Administración de videojuegos" as F1
+  usecase "F2 Administración de clientes" as F2
+  usecase "F3 Administración de ventas" as F3
+}
+Vendedor -- F1
+Vendedor -- F2
+Vendedor -- F3
+@enduml

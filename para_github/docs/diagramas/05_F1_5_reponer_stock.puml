@@ -1,0 +1,33 @@
+@startuml 05_F1_5_reponer_stock
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F1.5 Reponer stock
+actor Vendedor
+participant ":VentanaVideojuego" as VentanaVideojuego
+participant ":TiendaDP" as TiendaDP <<DP>>
+participant ":VideojuegoDP" as VideojuegoDP <<DP>>
+participant ":VideojuegoMD" as VideojuegoMD
+Vendedor -> VentanaVideojuego : Selecciona un videojuego
+Vendedor -> VentanaVideojuego : Pulsa + Reponer Stock
+VentanaVideojuego --> Vendedor : Pide la cantidad de unidades
+Vendedor -> VentanaVideojuego : Ingresa la cantidad
+VentanaVideojuego -> TiendaDP : reponerStockVideojuego(id, cantidad)
+TiendaDP -> VideojuegoDP : reponerStock(cantidad)
+TiendaDP -> VideojuegoMD : grabar(videojuegos)
+VentanaVideojuego --> Vendedor : [ÉXITO] Se agregaron N unidades
+@enduml

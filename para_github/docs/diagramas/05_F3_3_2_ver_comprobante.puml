@@ -1,0 +1,30 @@
+@startuml 05_F3_3_2_ver_comprobante
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F3.3.2 Ver comprobante
+actor Vendedor
+participant ":VentanaVenta" as VentanaVenta
+participant ":TiendaDP" as TiendaDP <<DP>>
+participant ":VentaDP" as VentaDP <<DP>>
+Vendedor -> VentanaVenta : Selecciona una venta del historial
+Vendedor -> VentanaVenta : Pulsa Ver Comprobante
+VentanaVenta -> TiendaDP : buscarVentaPorId(idVenta)
+TiendaDP --> VentanaVenta : venta
+VentanaVenta -> VentaDP : generarComprobanteTexto()
+VentanaVenta --> Vendedor : Muestra el comprobante
+@enduml

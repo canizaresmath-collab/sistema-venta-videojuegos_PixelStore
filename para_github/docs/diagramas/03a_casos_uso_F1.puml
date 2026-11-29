@@ -1,0 +1,35 @@
+@startuml 03a_casos_uso_F1
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam ArrowColor #6B7280
+skinparam usecase {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+skinparam rectangle {
+  BorderColor #CBD5E1
+}
+
+title F1 Administración de videojuegos
+left to right direction
+actor Vendedor
+usecase "F1 Administración de videojuegos" as F1
+usecase "F1.1 Ingresar videojuego" as F11
+usecase "F1.2 Modificar videojuego" as F12
+usecase "F1.3 Desactivar videojuego" as F13
+usecase "F1.4 Consultar videojuegos" as F14
+usecase "F1.5 Reponer stock" as F15
+usecase "F1.6 Consultar stock bajo" as F16
+usecase "F1.4.1 Consulta general" as F141
+usecase "F1.4.2 Consulta por parámetro" as F142
+Vendedor --> F1
+F1 ..> F11 : <<include>>
+F1 ..> F12 : <<include>>
+F1 ..> F13 : <<include>>
+F1 ..> F14 : <<include>>
+F1 ..> F15 : <<include>>
+F1 ..> F16 : <<include>>
+F14 ..> F141 : <<include>>
+F142 .up.> F141 : <<include>>
+@enduml

@@ -1,0 +1,44 @@
+@startuml 05_F3_1_registrar_venta
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F3.1 Registrar venta
+actor Vendedor
+participant ":MenuPrincipal" as MenuPrincipal
+participant ":VentanaVenta" as VentanaVenta
+participant ":TiendaDP" as TiendaDP <<DP>>
+participant ":VideojuegoDP" as VideojuegoDP <<DP>>
+participant ":VentaDP" as VentaDP <<DP>>
+participant ":VentaMD" as VentaMD
+participant ":VideojuegoMD" as VideojuegoMD
+Vendedor -> MenuPrincipal : Selecciona Punto de Venta
+MenuPrincipal -> VentanaVenta : VentanaVenta()
+Vendedor -> VentanaVenta : Selecciona cliente, videojuego y cantidad
+Vendedor -> VentanaVenta : Pulsa + Agregar al Carrito
+VentanaVenta -> VideojuegoDP : tieneStockDisponible(cantidad)
+VentanaVenta --> Vendedor : Muestra el carrito con subtotal, IVA y total
+Vendedor -> VentanaVenta : Elige el método de pago y pulsa Confirmar Venta
+VentanaVenta -> TiendaDP : registrarVenta(cliente, metodoPago, carrito)
+TiendaDP -> VentaDP : VentaDP(id, factura, fecha, cliente, pago)
+TiendaDP -> VentaDP : agregarDetalle(detalle)
+TiendaDP -> VideojuegoDP : descontarStock(cantidad)
+TiendaDP -> VentaDP : confirmar()
+TiendaDP -> VentaMD : grabar(ventas)
+TiendaDP -> VideojuegoMD : grabar(videojuegos)
+VentanaVenta -> VentaDP : generarComprobanteTexto()
+VentanaVenta --> Vendedor : [ÉXITO] Venta registrada y comprobante
+@enduml

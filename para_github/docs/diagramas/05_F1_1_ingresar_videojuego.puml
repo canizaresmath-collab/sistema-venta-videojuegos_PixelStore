@@ -1,0 +1,35 @@
+@startuml 05_F1_1_ingresar_videojuego
+skinparam defaultFontName Arial
+skinparam shadowing false
+skinparam roundcorner 10
+skinparam ArrowColor #6B7280
+skinparam sequence {
+  ParticipantBackgroundColor #F3F0EA
+  ParticipantBorderColor #A8A29E
+  LifeLineBorderColor #A8A29E
+  ActorBorderColor #6B7280
+  ActorBackgroundColor #FFFFFF
+}
+skinparam participant<<DP>> {
+  BackgroundColor #EEF0FF
+  BorderColor #6366F1
+}
+hide footbox
+hide stereotype
+title F1.1 Ingresar videojuego
+actor Vendedor
+participant ":MenuPrincipal" as MenuPrincipal
+participant ":VentanaVideojuego" as VentanaVideojuego
+participant ":TiendaDP" as TiendaDP <<DP>>
+participant ":VideojuegoDP" as VideojuegoDP <<DP>>
+participant ":VideojuegoMD" as VideojuegoMD
+Vendedor -> MenuPrincipal : Selecciona Inventario de Videojuegos
+MenuPrincipal -> VentanaVideojuego : VentanaVideojuego()
+Vendedor -> VentanaVideojuego : Ingresa código, título, plataforma,\ngénero, ESRB, condición, precio y stock
+Vendedor -> VentanaVideojuego : Pulsa Guardar Nuevo
+VentanaVideojuego -> TiendaDP : registrarVideojuego(datos)
+TiendaDP -> TiendaDP : verifica que el código no exista
+TiendaDP -> VideojuegoDP : VideojuegoDP(datos)
+TiendaDP -> VideojuegoMD : grabar(videojuegos)
+VentanaVideojuego --> Vendedor : [ÉXITO] El videojuego se registró
+@enduml
