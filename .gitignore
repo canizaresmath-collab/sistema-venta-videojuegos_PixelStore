@@ -1,0 +1,17 @@
+# Compilados de Maven
+target/
+
+# NetBeans
+nbproject/private/
+nbactions.xml
+nb-configuration.xml
+
+# Otros IDE y sistema
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Datos que genera el programa al usarse
+data/
